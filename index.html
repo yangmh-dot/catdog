@@ -1,125 +1,209 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sora2 Pet Showdown Prompt Generator</title>
+<title>Sora2 寵物互動 Prompt 產生器</title>
+
 <style>
-    body { font-family: Arial; padding: 20px; background:#f7f7f7; }
-    select, button { width: 100%; padding: 12px; margin: 10px 0; font-size: 16px; }
-    .output { white-space: pre-wrap; background:#fff; padding:15px; border-radius:10px; }
-    .lang-btn { padding: 8px 14px; margin-bottom: 15px; }
+    body {
+        font-family: "Noto Sans TC", Arial;
+        background: #f0f2f5;
+        padding: 25px;
+    }
+    .card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    select, button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 10px;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+    button {
+        background: #4a7efc;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+    button:hover {
+        background: #3568db;
+    }
+    .output {
+        white-space: pre-wrap;
+        background:#fff;
+        padding:15px;
+        border-radius:10px;
+        min-height:80px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .btn-row {
+        display: flex;
+        gap: 10px;
+    }
+    .btn-small {
+        flex: 1;
+        padding: 12px;
+        border-radius: 10px;
+        background: #555;
+    }
 </style>
 </head>
 <body>
 
-<button class="lang-btn" onclick="toggleLang()">🌐 切換語言 / Switch Language</button>
+<h2>🐱🐶 Sora2 貓狗互動 Prompt 產生器</h2>
 
-<h2 id="title">🐱🐶 Sora2 寵物對決 Prompt 產生器</h2>
+<div class="card">
 
-<label id="labelCatBreed">貓咪品種</label>
+<!-- 貓咪品種 -->
+<label>貓咪品種（可不選）</label>
 <select id="catBreed">
-    <option value="tabby cat">虎斑貓 Tabby</option>
-    <option value="British Shorthair">英國短毛貓 British Shorthair</option>
-    <option value="Siamese">沙米貓 Siamese</option>
-    <option value="Bengal cat">豹貓 Bengal</option>
-    <option value="Maine Coon">緬因貓 Maine Coon</option>
-    <option value="Scottish Fold">摺耳貓 Scottish Fold</option>
-    <option value="Persian cat">波斯貓 Persian</option>
-    <option value="Ragdoll">布偶貓 Ragdoll</option>
+    <option value="any">任意</option>
+    <option value="tabby cat">虎斑貓</option>
+    <option value="British Shorthair">英國短毛貓</option>
+    <option value="Siamese">暹羅貓</option>
+    <option value="Bengal cat">豹貓</option>
+    <option value="Maine Coon">緬因貓</option>
+    <option value="Scottish Fold">蘇格蘭折耳貓</option>
+    <option value="Persian cat">波斯貓</option>
+    <option value="Ragdoll">布偶貓</option>
 </select>
 
-<label id="labelCatColor">貓咪毛色</label>
+<!-- 貓毛色 -->
+<label>貓咪毛色（可不選）</label>
 <select id="catColor">
-    <option>gray and white</option>
-    <option>orange tabby</option>
-    <option>solid white</option>
-    <option>solid black</option>
-    <option>brown tabby</option>
-    <option>blue-gray</option>
-    <option>calico</option>
+    <option value="any">任意</option>
+    <option value="gray and white">灰白</option>
+    <option value="orange tabby">橘虎斑</option>
+    <option value="solid white">純白</option>
+    <option value="solid black">純黑</option>
+    <option value="brown tabby">棕虎斑</option>
+    <option value="blue-gray">藍灰</option>
+    <option value="calico">三花</option>
 </select>
 
-<label id="labelPuppyBreed">小狗品種</label>
+<!-- 小狗品種 -->
+<label>小狗品種（可不選）</label>
 <select id="puppyBreed">
-    <option>Rottweiler puppy</option>
-    <option>Corgi puppy</option>
-    <option>Golden Retriever puppy</option>
-    <option>Labrador puppy</option>
-    <option>French Bulldog puppy</option>
-    <option>Shiba Inu puppy</option>
+    <option value="any">任意</option>
+    <option value="Rottweiler puppy">羅威納幼犬</option>
+    <option value="Corgi puppy">柯基幼犬</option>
+    <option value="Golden Retriever puppy">黃金獵犬幼犬</option>
+    <option value="Labrador puppy">拉布拉多幼犬</option>
+    <option value="French Bulldog puppy">法鬥幼犬</option>
+    <option value="Shiba Inu puppy">柴犬幼犬</option>
 </select>
 
-<label id="labelTwist">爆點 (Twist Moment)</label>
+<!-- 爆點效果 -->
+<label>爆點互動（可不選）</label>
 <select id="twist">
-    <option>the puppy suddenly sneezes loudly</option>
-    <option>the cat slips backward dramatically</option>
-    <option>the puppy tries to bark but voice cracks</option>
-    <option>the cat misses a dramatic slap</option>
-    <option>the puppy slips on the floor</option>
-    <option>zoom-out reveals another pet watching them</option>
-    <option>a toy squeaks and both animals freeze</option>
+    <option value="any">任意</option>
+
+    <!-- 新增更多互動 -->
+    <option value="the puppy suddenly sneezes loudly">小狗突然大力打噴嚏</option>
+    <option value="the cat slips backward dramatically">貓咪突然滑倒往後退</option>
+    <option value="the puppy tries to bark but voice cracks">小狗破音吠叫</option>
+    <option value="the cat misses a dramatic slap">貓咪揮爪揮空</option>
+    <option value="the puppy slips on the floor">小狗滑倒</option>
+    <option value="zoom-out reveals another pet watching them">拉遠看到另一隻動物在旁邊偷看</option>
+    <option value="a toy squeaks and both animals freeze">玩具吱一聲，兩隻動物瞬間靜止</option>
+
+    <!-- 互相欺負、反擊系列 -->
+    <option value="the puppy gently boops the cat’s nose and the cat looks offended">小狗碰了貓鼻子，貓一臉錯愕</option>
+    <option value="the cat taps the puppy’s head and the puppy playfully jumps back">貓咪拍小狗頭，小狗彈跳回應</option>
+    <option value="the puppy charges forward but stops to lick the cat">小狗衝出去結果舔貓</option>
+    <option value="the cat suddenly steals the puppy’s toy">貓咪突然搶走小狗玩具</option>
+    <option value="the puppy barks proudly and the cat gently pats it down">小狗吠叫但被貓溫柔按下</option>
+    <option value="the cat puffs up dramatically and the puppy tilts its head">貓咪炸毛，狗狗歪頭</option>
+    <option value="the puppy wiggles its butt before pouncing lightly at the cat">小狗搖屁屁後突襲跳撲</option>
+    <option value="the cat hops onto the puppy’s back for a moment like a rider">貓咪跳到小狗背上一秒像騎士</option>
 </select>
 
-<button onclick="generate()" id="btnGenerate">產生 Sora2 Prompt</button>
+<div class="btn-row">
+    <button onclick="generate()">產生 Prompt</button>
+    <button class="btn-small" onclick="randomAll()">全部隨機</button>
+</div>
+
+<button onclick="copyPrompt()">📋 一鍵複製 Prompt</button>
+
+</div>
 
 <div class="output" id="output"></div>
 
 <script>
-// ----------------------------------------------------
-// Language System (中文 <-> English UI Switch)
-// ----------------------------------------------------
-let currentLang = "zh";
+const randomFrom = arr => arr[Math.floor(Math.random() * arr.length)];
 
-const uiText = {
-    zh: {
-        title: "🐱🐶 Sora2 寵物對決 Prompt 產生器",
-        labelCatBreed: "貓咪品種",
-        labelCatColor: "貓咪毛色",
-        labelPuppyBreed: "小狗品種",
-        labelTwist: "爆點 (Twist Moment)",
-        btnGenerate: "產生 Sora2 Prompt"
-    },
-    en: {
-        title: "🐱🐶 Sora2 Pet Showdown Prompt Generator",
-        labelCatBreed: "Cat Breed",
-        labelCatColor: "Cat Fur Color",
-        labelPuppyBreed: "Puppy Breed",
-        labelTwist: "Twist Moment",
-        btnGenerate: "Generate Sora2 Prompt"
-    }
-};
-
-function toggleLang() {
-    currentLang = currentLang === "zh" ? "en" : "zh";
-    const lang = uiText[currentLang];
-
-    document.getElementById("title").innerText = lang.title;
-    document.getElementById("labelCatBreed").innerText = lang.labelCatBreed;
-    document.getElementById("labelCatColor").innerText = lang.labelCatColor;
-    document.getElementById("labelPuppyBreed").innerText = lang.labelPuppyBreed;
-    document.getElementById("labelTwist").innerText = lang.labelTwist;
-    document.getElementById("btnGenerate").innerText = lang.btnGenerate;
+function randomAll() {
+    document.getElementById("catBreed").value = "any";
+    document.getElementById("catColor").value = "any";
+    document.getElementById("puppyBreed").value = "any";
+    document.getElementById("twist").value = "any";
+    generate(true);
 }
 
-// ----------------------------------------------------
-// Prompt Generator
-// ----------------------------------------------------
-function generate() {
-    const catBreed = document.getElementById("catBreed").value;
-    const catColor = document.getElementById("catColor").value;
-    const puppyBreed = document.getElementById("puppyBreed").value;
-    const twist = document.getElementById("twist").value;
+// 主生成器
+function generate(auto = false) {
+    let catBreeds = ["tabby cat","British Shorthair","Siamese","Bengal cat","Maine Coon","Scottish Fold","Persian cat","Ragdoll"];
+    let catColors = ["gray and white","orange tabby","solid white","solid black","brown tabby","blue-gray","calico"];
+    let puppyBreeds = ["Rottweiler puppy","Corgi puppy","Golden Retriever puppy","Labrador puppy","French Bulldog puppy","Shiba Inu puppy"];
+    let twists = [
+        "the puppy suddenly sneezes loudly",
+        "the cat slips backward dramatically",
+        "the puppy tries to bark but voice cracks",
+        "the cat misses a dramatic slap",
+        "the puppy slips on the floor",
+        "zoom-out reveals another pet watching them",
+        "a toy squeaks and both animals freeze",
+        "the puppy gently boops the cat’s nose and the cat looks offended",
+        "the cat taps the puppy’s head and the puppy playfully jumps back",
+        "the puppy charges forward but stops to lick the cat",
+        "the cat suddenly steals the puppy’s toy",
+        "the puppy barks proudly and the cat gently pats it down",
+        "the cat puffs up dramatically and the puppy tilts its head",
+        "the puppy wiggles its butt before pouncing lightly at the cat",
+        "the cat hops onto the puppy’s back for a moment like a rider"
+    ];
+
+    let catBreed = document.getElementById("catBreed").value;
+    let catColor = document.getElementById("catColor").value;
+    let puppyBreed = document.getElementById("puppyBreed").value;
+    let twist = document.getElementById("twist").value;
+
+    // Auto-Any 自動補齊
+    if (catBreed === "any") catBreed = randomFrom(catBreeds);
+    if (catColor === "any") catColor = randomFrom(catColors);
+    if (puppyBreed === "any") puppyBreed = randomFrom(puppyBreeds);
+    if (twist === "any") twist = randomFrom(twists);
 
     const prompt = `
-Inside a cozy modern living room, a ${catBreed} with ${catColor} fur raises one paw like a tiny kung-fu master, facing a baby ${puppyBreed} crouching on the shiny wooden floor.
-The cat leans in dramatically while the puppy tries to look brave but wiggles nervously.
+Create a 10-second 9:16 video set inside a cozy modern living room.
+A ${catBreed} with ${catColor} fur interacts with a baby ${puppyBreed} on the shiny wooden floor.
+They both show expressive personality as they move playfully around each other.
 Suddenly, ${twist}.
-Add comedic tension, hyper-realistic fur textures, warm indoor lighting, fast zoom reactions, expressive faces, and high-energy pacing.
-Perfect for a 10-second 9:16 YouTube Shorts clip.
+Focus on comedic timing, natural motion, expressive reactions, warm indoor lighting, clean depth of field, and hyper-realistic fur textures.
+Energetic pacing only — no slow-motion effects.
+Perfect for a high-retention YouTube Shorts clip.
     `;
 
     document.getElementById("output").innerText = prompt.trim();
+}
+
+function copyPrompt() {
+    const text = document.getElementById("output").innerText.trim();
+    if (!text) { alert("請先產生 Prompt！"); return; }
+    navigator.clipboard.writeText(text).then(() => alert("已複製到剪貼簿！"));
 }
 </script>
 
