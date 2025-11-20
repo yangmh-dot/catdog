@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sora2 寵物互動 Prompt 產生器</title>
+<title>Sora2 貓狗互動 Prompt 產生器</title>
 
 <style>
     body {
@@ -67,6 +67,20 @@
 
 <div class="card">
 
+<!-- 場景選擇 -->
+<label>場景（可不選）</label>
+<select id="scene">
+    <option value="any">任意</option>
+    <option value="on a bright modern living room floor">明亮客廳</option>
+    <option value="on a cozy balcony with warm sunlight">陽台</option>
+    <option value="in a quiet neighborhood park with soft grass">公園</option>
+    <option value="in a spacious kitchen with clean tiles">廚房</option>
+    <option value="in a backyard with wooden deck">後院</option>
+    <option value="on a sofa area with cushions around">沙發區</option>
+    <option value="in a hallway with wooden flooring">走廊</option>
+    <option value="in a small garden patio with plants">庭院花園</option>
+</select>
+
 <!-- 貓咪品種 -->
 <label>貓咪品種（可不選）</label>
 <select id="catBreed">
@@ -106,29 +120,29 @@
     <option value="Shiba Inu puppy">柴犬幼犬</option>
 </select>
 
-<!-- 爆點效果 -->
+<!-- 爆點 -->
 <label>爆點互動（可不選）</label>
 <select id="twist">
     <option value="any">任意</option>
 
-    <!-- 新增更多互動 -->
+    <!-- 貓狗互動與反擊 -->
     <option value="the puppy suddenly sneezes loudly">小狗突然大力打噴嚏</option>
-    <option value="the cat slips backward dramatically">貓咪突然滑倒往後退</option>
+    <option value="the cat slips backward dramatically">貓咪突然滑倒</option>
     <option value="the puppy tries to bark but voice cracks">小狗破音吠叫</option>
     <option value="the cat misses a dramatic slap">貓咪揮爪揮空</option>
     <option value="the puppy slips on the floor">小狗滑倒</option>
-    <option value="zoom-out reveals another pet watching them">拉遠看到另一隻動物在旁邊偷看</option>
-    <option value="a toy squeaks and both animals freeze">玩具吱一聲，兩隻動物瞬間靜止</option>
 
-    <!-- 互相欺負、反擊系列 -->
-    <option value="the puppy gently boops the cat’s nose and the cat looks offended">小狗碰了貓鼻子，貓一臉錯愕</option>
-    <option value="the cat taps the puppy’s head and the puppy playfully jumps back">貓咪拍小狗頭，小狗彈跳回應</option>
-    <option value="the puppy charges forward but stops to lick the cat">小狗衝出去結果舔貓</option>
-    <option value="the cat suddenly steals the puppy’s toy">貓咪突然搶走小狗玩具</option>
-    <option value="the puppy barks proudly and the cat gently pats it down">小狗吠叫但被貓溫柔按下</option>
-    <option value="the cat puffs up dramatically and the puppy tilts its head">貓咪炸毛，狗狗歪頭</option>
-    <option value="the puppy wiggles its butt before pouncing lightly at the cat">小狗搖屁屁後突襲跳撲</option>
-    <option value="the cat hops onto the puppy’s back for a moment like a rider">貓咪跳到小狗背上一秒像騎士</option>
+    <!-- 新增更多互動 -->
+    <option value="zoom-out reveals another pet watching them">拉遠看到另一隻動物旁觀</option>
+    <option value="a toy squeaks and both animals freeze">玩具吱一聲，兩隻動物僵住</option>
+    <option value="the puppy gently boops the cat’s nose">小狗用鼻子碰貓鼻子</option>
+    <option value="the cat taps the puppy’s head playfully">貓咪輕拍小狗頭</option>
+    <option value="the puppy jumps forward but ends up licking the cat">小狗跳過頭然後舔貓</option>
+    <option value="the cat steals the puppy's toy and walks away smugly">貓咪偷走小狗玩具</option>
+    <option value="the puppy barks proudly and the cat gently pats it down">小狗吠叫但被貓按下去</option>
+    <option value="the cat puffs up dramatically while the puppy tilts its head">貓咪炸毛，狗狗歪頭</option>
+    <option value="the puppy wiggles its butt before pouncing lightly">小狗搖屁屁後跳撲</option>
+    <option value="the cat briefly rides on the puppy’s back">貓咪跳到小狗背上</option>
 </select>
 
 <div class="btn-row">
@@ -146,6 +160,7 @@
 const randomFrom = arr => arr[Math.floor(Math.random() * arr.length)];
 
 function randomAll() {
+    document.getElementById("scene").value = "any";
     document.getElementById("catBreed").value = "any";
     document.getElementById("catColor").value = "any";
     document.getElementById("puppyBreed").value = "any";
@@ -153,11 +168,22 @@ function randomAll() {
     generate(true);
 }
 
-// 主生成器
 function generate(auto = false) {
+    let scenes = [
+        "on a bright modern living room floor",
+        "on a cozy balcony with warm sunlight",
+        "in a quiet neighborhood park with soft grass",
+        "in a spacious kitchen with clean tiles",
+        "in a backyard with wooden deck",
+        "on a sofa area with cushions around",
+        "in a hallway with wooden flooring",
+        "in a small garden patio with plants"
+    ];
+
     let catBreeds = ["tabby cat","British Shorthair","Siamese","Bengal cat","Maine Coon","Scottish Fold","Persian cat","Ragdoll"];
     let catColors = ["gray and white","orange tabby","solid white","solid black","brown tabby","blue-gray","calico"];
     let puppyBreeds = ["Rottweiler puppy","Corgi puppy","Golden Retriever puppy","Labrador puppy","French Bulldog puppy","Shiba Inu puppy"];
+
     let twists = [
         "the puppy suddenly sneezes loudly",
         "the cat slips backward dramatically",
@@ -166,33 +192,33 @@ function generate(auto = false) {
         "the puppy slips on the floor",
         "zoom-out reveals another pet watching them",
         "a toy squeaks and both animals freeze",
-        "the puppy gently boops the cat’s nose and the cat looks offended",
-        "the cat taps the puppy’s head and the puppy playfully jumps back",
-        "the puppy charges forward but stops to lick the cat",
-        "the cat suddenly steals the puppy’s toy",
+        "the puppy gently boops the cat’s nose",
+        "the cat taps the puppy’s head playfully",
+        "the puppy jumps forward but ends up licking the cat",
+        "the cat steals the puppy's toy and walks away smugly",
         "the puppy barks proudly and the cat gently pats it down",
-        "the cat puffs up dramatically and the puppy tilts its head",
-        "the puppy wiggles its butt before pouncing lightly at the cat",
-        "the cat hops onto the puppy’s back for a moment like a rider"
+        "the cat puffs up dramatically while the puppy tilts its head",
+        "the puppy wiggles its butt before pouncing lightly",
+        "the cat briefly rides on the puppy’s back"
     ];
 
+    let scene = document.getElementById("scene").value;
     let catBreed = document.getElementById("catBreed").value;
     let catColor = document.getElementById("catColor").value;
     let puppyBreed = document.getElementById("puppyBreed").value;
     let twist = document.getElementById("twist").value;
 
-    // Auto-Any 自動補齊
+    if (scene === "any") scene = randomFrom(scenes);
     if (catBreed === "any") catBreed = randomFrom(catBreeds);
     if (catColor === "any") catColor = randomFrom(catColors);
     if (puppyBreed === "any") puppyBreed = randomFrom(puppyBreeds);
     if (twist === "any") twist = randomFrom(twists);
 
     const prompt = `
-Create a 10-second 9:16 video set inside a cozy modern living room.
-A ${catBreed} with ${catColor} fur interacts with a baby ${puppyBreed} on the shiny wooden floor.
-They both show expressive personality as they move playfully around each other.
+Create a 10-second 9:16 video set ${scene}.
+A ${catBreed} with ${catColor} fur interacts with a baby ${puppyBreed}, both showing expressive personalities as they move around each other.
 Suddenly, ${twist}.
-Focus on comedic timing, natural motion, expressive reactions, warm indoor lighting, clean depth of field, and hyper-realistic fur textures.
+Focus on natural motion, comedic timing, expressive reactions, warm lighting, clean depth of field, and hyper-realistic fur texture.
 Energetic pacing only — no slow-motion effects.
 Perfect for a high-retention YouTube Shorts clip.
     `;
